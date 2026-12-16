@@ -1,0 +1,20 @@
+$kind: http-request
+name: localhost:3000/api/music/upload
+description: ""
+url: localhost:3000/api/music/upload
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: music
+      src:
+        - /C:/Users/Adinath/Downloads/echobrainz-africa-623614.mp3
+      description: ""
+      disabled: false
+    - type: text
+      key: title
+      value: test_title_8
+      description: ""
+      disabled: false
+order: 7000

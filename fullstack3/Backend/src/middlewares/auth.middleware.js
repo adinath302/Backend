@@ -6,7 +6,7 @@ async function authArtist(req, res, next) {
 
   // if are not available
   if (!token) {
-    return res.status(401).json({ message: "Unauthorized" });
+    return res.status(401).json({ message: "Unauthorized Artist" });
   }
 
   try {

@@ -31,9 +31,7 @@ async function addExpenses(req, res) {
 
 async function getAllExpenses(req, res) {
   try {
-    console.log("1. Hit route getAll");
     const expenses = await expenseModel.find();
-    console.log("2. Got data getAll");
 
     res.status(201).json({
       message: "Expenses fetched successfully",
@@ -51,9 +49,7 @@ async function getAllExpenses(req, res) {
 async function getExpenseById(req, res) {
   try {
     const { id } = req.params;
-    console.log("1. Hit route in getByID");
     const expense = await expenseModel.findById(id);
-    console.log("2. Got data getByID");
 
     if (!expense) {
       return res.status(404).json({
@@ -73,4 +69,39 @@ async function getExpenseById(req, res) {
   }
 }
 
-module.exports = { addExpenses, getAllExpenses, getExpenseById };
+async function updateExpense(req, res) {
+  try {
+    // we got the id of the perticular product
+    const { ID } = req.params;
+    const { amount, category } = req.body;
+
+    if (!ID) {
+      return res.status(404).json({
+        message: "Id didn't received",
+      });
+    }
+
+    const updatedExpenses = await expenseModel.findByIdAndUpdate(ID, {
+      amount,
+      category,
+    });
+
+    if (!updateExpense) {
+      return res.status(404).json({
+        message: "Expense not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "successfully upadated the expense",
+      updatedExpenses,
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: "Failed to update expense",
+      error: error.message,
+    });
+  }
+}
+
+module.exports = { addExpenses, getAllExpenses, getExpenseById, updateExpense };

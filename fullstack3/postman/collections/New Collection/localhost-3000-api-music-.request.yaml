@@ -1,0 +1,6 @@
+$kind: http-request
+name: localhost:3000/api/music/
+description: ""
+url: localhost:3000/api/music/
+method: GET
+order: 9000

@@ -1,0 +1,17 @@
+$kind: http-request
+name: localhost:3000/register
+description: ""
+url: localhost:3000/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\":23425345345,\r
+
+    \    \"email\":\"test\",\r
+
+    \    \"password\":\"test\"\r
+
+    }"
+order: 1000

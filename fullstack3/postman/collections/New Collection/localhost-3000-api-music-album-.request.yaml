@@ -1,0 +1,23 @@
+$kind: http-request
+name: localhost:3000/api/music/album/
+description: ""
+url: localhost:3000/api/music/album/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\":\"debugging_album\",\r
+
+    \    \"musics\": [\r
+
+    \        \"6adb3483e05c115c65c83656\",\r
+
+    \        \"6adb4d6695b3b969e629e6d5\",\r
+
+    \        \"6addd0eabbd9f3dbf556bf15\"\r
+
+    \    ]\r
+
+    }"
+order: 5000

@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:3000/api/auth/login
+description: ""
+url: http://localhost:3000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"test\",\r
+
+    \    \"email\": \"test@test.com\",\r
+
+    \    \"password\": \"test\",\r
+
+    \    \"role\": \"user\"\r
+
+    }"
+order: 6000
