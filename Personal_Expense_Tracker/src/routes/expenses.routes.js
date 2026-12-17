@@ -8,4 +8,8 @@ router.get("/", expenseController.getAllExpenses);
 
 router.get("/:id", expenseController.getExpenseById);
 
+router.patch("/:id", expenseController.updateExpense);
+
+router.delete("/:id", expenseController.deleteExpense);
+
 module.exports = router;

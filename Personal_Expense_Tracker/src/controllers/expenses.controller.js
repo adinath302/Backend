@@ -71,17 +71,20 @@ async function getExpenseById(req, res) {
 
 async function updateExpense(req, res) {
   try {
-    // we got the id of the perticular product
-    const { ID } = req.params;
+    // We got the id of the perticular product
+    const { id } = req.params;
+
+    // Get the updated amount and category
     const { amount, category } = req.body;
 
-    if (!ID) {
+    if (!id) {
       return res.status(404).json({
         message: "Id didn't received",
       });
     }
 
-    const updatedExpenses = await expenseModel.findByIdAndUpdate(ID, {
+    console.log("ID", id);
+    const updatedExpenses = await expenseModel.findByIdAndUpdate(id, {
       amount,
       category,
     });
@@ -91,7 +94,7 @@ async function updateExpense(req, res) {
         message: "Expense not found",
       });
     }
-
+    // if the update is
     res.status(200).json({
       message: "successfully upadated the expense",
       updatedExpenses,
@@ -104,4 +107,40 @@ async function updateExpense(req, res) {
   }
 }
 
-module.exports = { addExpenses, getAllExpenses, getExpenseById, updateExpense };
+async function deleteExpense(req, res) {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res.status(404).json({
+        message: "Id didn't reached",
+      });
+    }
+
+    const deletedExpense = await expenseModel.findByIdAndDelete(id);
+
+    if (!deleteExpense) {
+      return res.status(404).json({
+        message: "expense not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "expense deleted successfully",
+      deletedExpense,
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: "deleted expense didn't work",
+      error: error.message,
+    });
+  }
+}
+
+module.exports = {
+  addExpenses,
+  getAllExpenses,
+  getExpenseById,
+  updateExpense,
+  deleteExpense,
+};
