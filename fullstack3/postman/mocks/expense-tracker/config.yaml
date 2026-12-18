@@ -1,0 +1,15 @@
+id: 01a284ba-f781-735b-a43a-b6d4b6a7673e
+version: 1
+name: Expense tracker
+slug: new-mock-91515
+enableSession: true
+protocol: http
+port: 4500
+autoRestartOnChange: true
+logging:
+  level: verbose
+  showBody: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

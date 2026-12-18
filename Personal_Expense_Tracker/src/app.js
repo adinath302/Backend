@@ -1,9 +1,11 @@
 const express = require("express"); // get the express
-const expenceRoute = require("./routes/expenses.routes");
+const expenseRoute = require("./routes/expenses.routes");
 const app = express(); // create the server
 
 app.use(express.json());
 
-app.use("/api/expenses", expenceRoute);
+app.use("/api/expenses", expenseRoute);
+
+app.use("/api/auth", authRoute);
 
 module.exports = app;

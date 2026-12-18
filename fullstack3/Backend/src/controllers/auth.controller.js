@@ -4,6 +4,7 @@ const bcrypt = require("bcryptjs");
 
 // register controller
 const registerUser = async (req, res) => {
+  // get the UserDetails from postman
   const { username, email, password, role = "user" } = req.body;
 
   // check whether any of this data is allready available (seperately/induvisually) - means check if this username or email is exists in any user indivisually
@@ -18,7 +19,7 @@ const registerUser = async (req, res) => {
   // hashing the password
   const hash = await bcrypt.hash(password, 10);
 
-  // created the user
+  // created the user and passed the user data to the database
   const user = userModel.create({
     username,
     email,

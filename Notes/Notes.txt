@@ -254,7 +254,6 @@ process.on('SIGTERM', () => {
     - what is -
       A password hash is a one-way mathematical transformation that turns a plaintext password into a fixed-length string of scrambled characters
 
-
     - why hashing is important - 
 
     Hashing is essential in backend development because it provides lightning-fast data lookups through hash tables, secures user passwords via one-way transformations, and verifies data integrity to prevent tampering
