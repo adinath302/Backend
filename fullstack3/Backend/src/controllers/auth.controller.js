@@ -20,7 +20,7 @@ const registerUser = async (req, res) => {
   const hash = await bcrypt.hash(password, 10);
 
   // created the user and passed the user data to the database
-  const user = userModel.create({
+  const user = await userModel.create({
     username,
     email,
     password: hash,
@@ -55,7 +55,7 @@ const registerUser = async (req, res) => {
 async function loginUser(req, res) {
   const { username, email, password } = req.body;
 
-  // check the user in the database
+  // check the user in the database individually
   const user = await userModel.findOne({
     $or: [{ username }, { email }],
   });
