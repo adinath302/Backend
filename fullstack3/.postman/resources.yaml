@@ -2,6 +2,13 @@
 workspace:
   id: 93c4cc90-fa07-45c1-9234-43710a833a39
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/expense tracker: 56570349-8a81a4f3-e33c-4cc8-9634-42306284bd9c
+  mocks:
+    ../postman/mocks/expense-tracker/config.yaml: 01a284ba-f781-735b-a43a-b6d4b6a7673e
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

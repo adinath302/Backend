@@ -5,6 +5,7 @@ async function addExpenses(req, res) {
     const { title, amount, category, date } = req.body;
 
     const expense = await expenseModel.create({
+      user: req.user.id, // Automatically links the logged-in user
       title,
       amount,
       category,
@@ -14,12 +15,7 @@ async function addExpenses(req, res) {
 
     res.status(201).json({
       message: "expenses added created successfully",
-      expense: {
-        id: expense.id,
-        amount: expense.amount,
-        category: expense.category,
-        date: expense.date,
-      },
+      expense,
     });
   } catch (error) {
     res.status(400).json({
@@ -31,7 +27,9 @@ async function addExpenses(req, res) {
 
 async function getAllExpenses(req, res) {
   try {
-    const expenses = await expenseModel.find();
+    const expenses = await expenseModel
+      .find({ user: req.user.id }) // Only fetch this user's expenses
+      .populate("user", "username email"); // Populate user details without password
 
     res.status(201).json({
       message: "Expenses fetched successfully",

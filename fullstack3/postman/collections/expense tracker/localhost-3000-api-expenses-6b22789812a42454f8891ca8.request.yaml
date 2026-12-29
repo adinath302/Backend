@@ -1,0 +1,6 @@
+$kind: http-request
+name: localhost:3000/api/expenses/6b22789812a42454f8891ca8
+description: ""
+url: localhost:3000/api/expenses/6b22789812a42454f8891ca8
+method: DELETE
+order: 6000

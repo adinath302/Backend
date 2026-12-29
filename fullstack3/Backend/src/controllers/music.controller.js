@@ -8,8 +8,10 @@ async function createMusic(req, res) {
   const { title } = req.body;
   const file = req.file;
 
+  // upload the music file
   const result = await uploadFile(file.buffer.toString("base64"));
 
+  // create a database with the schema
   const music = await musicModel.create({
     uri: result.url,
     title,
@@ -87,7 +89,6 @@ async function getAlbumById(req, res) {
     album: album,
   });
 }
-
 
 module.exports = {
   createMusic,

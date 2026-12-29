@@ -1,0 +1,6 @@
+$kind: http-request
+name: localhost:3000/api/expenses/b59dc287-eba8-4cfb-9ad7-bcfc0d696b8e
+description: ""
+url: localhost:3000/api/expenses/b59dc287-eba8-4cfb-9ad7-bcfc0d696b8e
+method: GET
+order: 3000

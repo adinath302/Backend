@@ -1,0 +1,9 @@
+$kind: http-request
+name: localhost:3000/api/expenses/6b221a5bc2197e7ca5536b2b
+description: ""
+url: localhost:3000/api/expenses/6b221a5bc2197e7ca5536b2b
+method: PATCH
+body:
+  type: json
+  content: '{"amount":150000}'
+order: 5000

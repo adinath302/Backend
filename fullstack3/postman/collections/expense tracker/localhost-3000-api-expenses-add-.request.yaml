@@ -1,0 +1,19 @@
+$kind: http-request
+name: localhost:3000/api/expenses/add/
+description: ""
+url: localhost:3000/api/expenses/add/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"KEYBOARD\",\r
+
+    \  \"amount\": 5000,\r
+
+    \  \"category\": \"tech product\",\r
+
+    \  \"date\": \"2026-12-16\"\r
+
+    }"
+order: 2000

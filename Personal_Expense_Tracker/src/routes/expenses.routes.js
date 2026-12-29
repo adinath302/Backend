@@ -1,15 +1,16 @@
 const express = require("express");
 const expenseController = require("../controllers/expenses.controller");
 const router = express.Router();
+const { authUser } = require("../middlewares/auth.middleware");
 
-router.post("/add", expenseController.addExpenses);
+router.post("/add", authUser, expenseController.addExpenses);
 
-router.get("/", expenseController.getAllExpenses);
+router.get("/", authUser, expenseController.getAllExpenses);
 
-router.get("/:id", expenseController.getExpenseById);
+router.get("/:id", authUser, expenseController.getExpenseById);
 
-router.patch("/:id", expenseController.updateExpense);
+router.patch("/:id", authUser, expenseController.updateExpense);
 
-router.delete("/:id", expenseController.deleteExpense);
+router.delete("/:id", authUser, expenseController.deleteExpense);
 
 module.exports = router;
